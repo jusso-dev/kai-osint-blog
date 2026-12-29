@@ -158,6 +158,13 @@ const nuxtConfig: Configuration = {
       },
     },
 
+    // @nuxtjs/tailwindcss 2 sets postcss.preset.stage and expects both to exist.
+    // Nuxt 2.18 no longer defines them by default.
+    postcss: {
+      preset: {},
+      plugins: {},
+    },
+
     publicPath: process.env.npm_lifecycle_event === 'generate' ? '/pwa/' : '/_nuxt/',
 
     devtools: process.env.NODE_ENV !== 'production',
@@ -183,6 +190,12 @@ const nuxtConfig: Configuration = {
     // Extend webpack config
     extend(config, { isDev }): void {
       config.devtool = isDev ? 'eval-source-map' : false;
+      // webpack 4 cannot link markdown-it 14's .mjs files; use its self-contained bundle.
+      config.resolve = config.resolve || {};
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        'markdown-it$': require.resolve('markdown-it/dist/markdown-it.js'),
+      };
     },
   },
 };
