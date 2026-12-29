@@ -141,6 +141,9 @@ const nuxtConfig: Configuration = {
   ],
 
   build: {
+    // markdown-it 14 ships modern syntax; the legacy bundle still targets IE 11.
+    transpile: ['markdown-it'],
+
     html: {
       minify: {
         removeOptionalTags: false,
